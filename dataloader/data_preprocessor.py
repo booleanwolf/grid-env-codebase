@@ -232,6 +232,13 @@ class data_preprocessor():
         
         count_len_data = 0
         scene_ids = [int(f.path.split('.')[1]) for f in os.scandir(self.data_path) if f.is_dir()]
+        # scene_ids = [
+        #     int(f.name.split('.')[1])
+        #     for f in os.scandir(self.data_path)
+        #     if f.is_dir()
+        #     and f.name.startswith("scene.")
+        #     and f.name.split('.')[1].isdigit()
+        # ]
         scene_ids.sort()
         break_outer_loop = False
         # Iterate through scenes

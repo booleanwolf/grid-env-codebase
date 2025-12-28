@@ -27,6 +27,9 @@ pip install -e instructor-embedding/.
 ## Download dataset
 Download our [dataset](https://github.com/jackyzengl/GRID_Dataset) to path ```dataset/```.
 
+# NOTE! 
+In the github there is a folder called Mini_Dataset. First clone that github then paste the content of the folder to a new folder named ```dataset/```. 
+![alt text](image.png) This how it should look like. 
 
 ## Preprocess dataset
 The parameter required by the data preprocessor is defined in ```${workspace}/hparams.cfg``` [data_preprocessor] section. 
@@ -34,7 +37,7 @@ Run data preprocessor to obtain all text embeddings required during training,
 and save the data to the disk. The path of data to be preprocessed is ```${workspace}/dataset/``` by default. The pre-processor saves each processed sample as a ```.pt``` file under the directory ```${workspace}/preprocess_data/```.
 Please give one device only as instructor does not support multiple devices.
 ```
-python run_preprocess_data.py --gpu_devices <your device>
+python run_preprocess_data.py --gpu_devices <your device> # if you have only one GPU then use 0. 
 ```
 If you want to specify the dataset location, pass it by argument ```--data_path``` 
 ```
